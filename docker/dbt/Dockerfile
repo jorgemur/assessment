@@ -1,5 +1,5 @@
 # =============================================================================
-# Stage 1: Builder (Debian 12 / Python 3.11 — matches distroless python3 ABI)
+# Stage 1: Builder
 # =============================================================================
 FROM python:3.11-slim-bookworm AS builder
 
