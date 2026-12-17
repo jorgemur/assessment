@@ -1,0 +1,9 @@
+[project]
+name = "ebury-airflow"
+version = "0.1.0"
+description = "Airflow 3 orchestration providers for Ebury data platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "apache-airflow-providers-docker",
+    "apache-airflow-providers-postgres",
+]

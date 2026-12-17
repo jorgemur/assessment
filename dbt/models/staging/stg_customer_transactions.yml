@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_customer_transactions
+    description: "Cleaned and type-standardized customer transactions with natural keys (*_nk)."
+    columns:
+      - name: transaction_nk
+        description: "Standardized integer natural key for transactions."
+        tests:
+          - unique
+          - not_null
+      - name: customer_nk
+        description: "Standardized integer natural key for customers (nullable when missing in source)."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: transaction_date
+        description: "Standardized ISO transaction date."
+        tests:
+          - not_null
+      - name: product_nk
+        description: "Standardized integer natural key for products."
+        tests:
+          - not_null
+      - name: product_name
+        description: "Trimmed product display name."
+        tests:
+          - not_null
+      - name: quantity
+        description: "Number of units sold (nullable when missing in source)."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: unit_price
+        description: "Unit price in numeric(12,2)."
+        tests:
+          - not_null
+      - name: tax_amount
+        description: "Tax amount in numeric(12,2)."
+        tests:
+          - not_null
+
+unit_tests:
+  - name: test_stg_customer_transactions_cleaning
+    description: "Verify ID prefix stripping, mixed date parsing, word-number coercion, and NULL handling."
+    model: stg_customer_transactions
+    given:
+      - input: source('raw', 'customer_transactions')
+        rows:
+          - {transaction_id: "1001", customer_id: "501.0", transaction_date: "2023-07-11", product_id: "101", product_name: "Product A", quantity: "1.0", price: "76.27", tax: "8.23"}
+          - {transaction_id: "T1010", customer_id: "500.0", transaction_date: "18-07-2023", product_id: "P100", product_name: "Product E", quantity: "4.0", price: "200.35", tax: "17.34"}
+          - {transaction_id: "1099", customer_id: "509.0", transaction_date: "2023-07-12", product_id: "104", product_name: "Product D", quantity: "2.0", price: "Two Hundred", tax: "Fifteen"}
+          - {transaction_id: "1042", customer_id: null, transaction_date: "2023-07-12", product_id: "102", product_name: "Product B", quantity: null, price: "235.26", tax: "27.72"}
+    expect:
+      rows:
+        - {transaction_nk: 1001, customer_nk: 501, transaction_date: "2023-07-11", product_nk: 101, product_name: "Product A", quantity: 1, unit_price: 76.27, tax_amount: 8.23}
+        - {transaction_nk: 1010, customer_nk: 500, transaction_date: "2023-07-18", product_nk: 100, product_name: "Product E", quantity: 4, unit_price: 200.35, tax_amount: 17.34}
+        - {transaction_nk: 1099, customer_nk: 509, transaction_date: "2023-07-12", product_nk: 104, product_name: "Product D", quantity: 2, unit_price: "200.00", tax_amount: "15.00"}
+        - {transaction_nk: 1042, customer_nk: null, transaction_date: "2023-07-12", product_nk: 102, product_name: "Product B", quantity: null, unit_price: 235.26, tax_amount: 27.72}

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Product dimension table with surrogate primary key."
+    columns:
+      - name: dim_product_id
+        description: "Surrogate primary key generated via dbt_utils.generate_surrogate_key."
+        tests:
+          - unique
+          - not_null
+      - name: product_nk
+        description: "Natural key for products."
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: "Canonical product name."
+        tests:
+          - not_null

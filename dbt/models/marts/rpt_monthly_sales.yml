@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: rpt_monthly_sales
+    description: "Monthly sales, volume, tax, and revenue summary for financial reporting."
+    columns:
+      - name: sales_month
+        description: "First day of the calendar month."
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Total number of transactions in the month."
+        data_tests:
+          - not_null
+      - name: completed_orders
+        description: "Transactions with complete quantity and revenue figures."
+        data_tests:
+          - not_null
+      - name: distinct_customers
+        description: "Distinct identified customers transacting in the month."
+      - name: total_units_sold
+        description: "Total units sold in the month."
+      - name: total_net_revenue
+        description: "Total revenue excluding tax."
+      - name: total_tax_amount
+        description: "Total tax collected."
+      - name: total_gross_revenue
+        description: "Total revenue including tax."
+      - name: avg_order_value
+        description: "Average gross revenue per completed order."

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('WAREHOUSE_DB', 'warehouse') }}"
+    schema: raw
+    description: "Unmodified raw data landed from CSV ingestion."
+    tables:
+      - name: customer_transactions
+        description: "Lossless TEXT-typed landing table for customer_transactions.csv."

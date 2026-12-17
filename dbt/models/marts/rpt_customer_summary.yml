@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: rpt_customer_summary
+    description: "Customer-level lifetime spend, order volume, product breadth, and recency metrics."
+    columns:
+      - name: customer_nk
+        description: "Natural key for identified customers (excludes rows with missing customer_nk)."
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Total number of transactions placed by the customer."
+        data_tests:
+          - not_null
+      - name: completed_orders
+        description: "Transactions with complete quantity and revenue figures."
+        data_tests:
+          - not_null
+      - name: distinct_products_purchased
+        description: "Number of distinct products purchased."
+      - name: total_units_purchased
+        description: "Total units purchased."
+      - name: total_net_revenue
+        description: "Total net spend excluding tax."
+      - name: total_tax_amount
+        description: "Total tax paid."
+      - name: total_gross_revenue
+        description: "Total gross spend including tax."
+      - name: avg_order_value
+        description: "Average gross revenue per completed order."
+      - name: first_order_date
+        description: "Earliest transaction date for the customer."
+      - name: last_order_date
+        description: "Most recent transaction date for the customer."

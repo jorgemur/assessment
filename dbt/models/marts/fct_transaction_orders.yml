@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fct_transaction_orders
+    description: "Incremental customer transaction orders fact table."
+    columns:
+      - name: transaction_order_id
+        description: "Surrogate primary key generated via dbt_utils.generate_surrogate_key."
+        data_tests:
+          - unique
+          - not_null
+      - name: transaction_nk
+        description: "Natural key for transactions."
+        data_tests:
+          - unique
+          - not_null
+      - name: dim_product_id
+        description: "Surrogate foreign key to dim_product."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: dim_product_id
+      - name: customer_nk
+        description: "Degenerate customer dimension (nullable when missing in source)."
+      - name: transaction_date
+        description: "Standardized ISO transaction date."
+        data_tests:
+          - not_null
+      - name: quantity
+        description: "Units sold (coalesced to 0 when missing in source)."
+        data_tests:
+          - not_null
+      - name: unit_price
+        description: "Unit price in numeric(12,2)."
+        data_tests:
+          - not_null
+      - name: tax_amount
+        description: "Tax amount in numeric(12,2)."
+        data_tests:
+          - not_null
+      - name: net_revenue
+        description: "Revenue excluding tax (quantity * unit_price)."
+        data_tests:
+          - not_null
+      - name: gross_revenue
+        description: "Total revenue including tax ((quantity * unit_price) + tax_amount)."
+        data_tests:
+          - not_null
